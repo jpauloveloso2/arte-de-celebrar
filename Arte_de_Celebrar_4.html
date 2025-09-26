@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Arte de Celebrar - Liturgia para Leigos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #d4af37;
+            --deep-burgundy: #800020;
+            --warm-ivory: #f8f6f0;
+            --dark-charcoal: #2c2c2c;
+            --sacred-blue: #1e3a8a;
+            --gentle-gray: #6b7280;
+            --accent-copper: #b87333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(135deg, var(--warm-ivory) 0%, #f0f0e8 100%);
+            color: var(--dark-charcoal);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--deep-burgundy) 0%, var(--sacred-blue) 100%);
+            color: var(--warm-ivory);
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10L60 40L90 40L68 58L78 88L50 70L22 88L32 58L10 40L40 40Z' fill='%23d4af37' opacity='0.1'/%3E%3C/svg%3E") repeat;
+            background-size: 60px 60px;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-style: italic;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary-gold);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu li a {
+            color: var(--deep-burgundy);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel', serif;
+        }
+
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            background: var(--deep-burgundy);
+            color: var(--warm-ivory);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        .slide-container {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+
+        .slide {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 3rem;
+            margin: 1rem;
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-gold) 0%, var(--accent-copper) 100%);
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--deep-burgundy);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .slide h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--primary-gold);
+        }
+
+        .slide h3 {
+            color: var(--sacred-blue);
+            margin: 1.5rem 0 1rem 0;
+            font-family: 'Cinzel', serif;
+        }
+
+        .slide ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .slide ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide ul li::before {
+            content: '✠';
+            position: absolute;
+            left: 0;
+            color: var(--primary-gold);
+            font-weight: bold;
+        }
+
+        .quote {
+            font-style: italic;
+            text-align: center;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--warm-ivory) 0%, #f5f3ed 100%);
+            border-left: 4px solid var(--primary-gold);
+            border-radius: 0 10px 10px 0;
+            color: var(--deep-burgundy);
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary-gold);
+            color: var(--deep-burgundy);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 2rem 0;
+        }
+
+        .btn {
+            background: var(--deep-burgundy);
+            color: var(--warm-ivory);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        .btn:hover {
+            background: var(--sacred-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-charcoal);
+            color: var(--warm-ivory);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .nav-menu { flex-direction: column; align-items: center; gap: 1rem; }
+            .slide { padding: 2rem; margin: 0.5rem; }
+            .slide h2 { font-size: 1.5rem; }
+            .nav-buttons { flex-direction: column; align-items: center; }
+        }
+
+        /* Special Slide Styles */
+        .slide.cover {
+            background: linear-gradient(135deg, var(--deep-burgundy) 0%, var(--sacred-blue) 100%);
+            color: var(--warm-ivory);
+            text-align: center;
+        }
+
+        .slide.cover h2 {
+            color: var(--primary-gold);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .slide.cover h2::after {
+            background: var(--warm-ivory);
+        }
+
+        .slide.summary {
+            background: linear-gradient(135deg, var(--warm-ivory) 0%, #f8f5e4 100%);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>A Arte de Celebrar</h1>
+                <p class="subtitle">Decifrando os símbolos, ritos e história da Sagrada Liturgia</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('historia')" id="nav-historia">História da Liturgia</a></li>
+                <li><a href="#" onclick="showSection('teologia')" id="nav-teologia">Teologia Litúrgica</a></li>
+                <li><a href="#" onclick="showSection('missa')" id="nav-missa">A Santa Missa</a></li>
+                <li><a href="#" onclick="showSection('tempo')" id="nav-tempo">Tempo Sagrado</a></li>
+                <li><a href="#" onclick="showSection('sacramentos')" id="nav-sacramentos">Vida Sacramental</a></li>
+                <li><a href="#" onclick="showSection('conclusao')" id="nav-conclusao">Conclusão</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="slide-container">
+            <!-- Slide 1 - Capa -->
+            <div class="slide active cover" data-section="historia" id="slide-1">
+                <div class="slide-number">1/44</div>
+                <h2>A ARTE DE CELEBRAR</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 2rem;">Decifrando os símbolos, ritos e história da Sagrada Liturgia</p>
+                <p style="font-size: 1.1rem; font-style: italic;">Curso de Liturgia para Leigos<br>Pe. João Paulo Veloso</p>
+            </div>
+
+            <!-- Slide 2 - Sumário -->
+            <div class="slide summary" data-section="historia" id="slide-2">
+                <div class="slide-number">2/44</div>
+                <h2>PROGRAMA DO CURSO - PARTE I</h2>
+                <ul>
+                    <li><strong>História da Liturgia</strong><br>Da Era Apostólica ao Vaticano II</li>
+                    <li><strong>Teologia Litúrgica</strong><br>A Sacrosanctum Concilium</li>
+                    <li><strong>A Santa Missa</strong><br>Estrutura e Participação</li>
+                    <li><strong>Tempo Sagrado</strong><br>O Ano Litúrgico</li>
+                    <li><strong>Vida Sacramental</strong><br>Sacramentos e Sacramentais</li>
+                </ul>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" data-section="historia" id="slide-3">
+                <div class="slide-number">3/44</div>
+                <h2>PERCURSO HISTÓRICO DAS CELEBRAÇÕES LITÚRGICAS</h2>
+                <div class="quote">"A liturgia é um organismo vivo, que cresce e se desenvolve na história sem jamais perder sua identidade fundamental"</div>
+                <ul>
+                    <li>20 séculos de evolução litúrgica</li>
+                    <li>Adaptações culturais e históricas</li>
+                    <li>Núcleo sacramental imutável</li>
+                    <li>Formas acidentais variáveis</li>
+                </ul>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide" data-section="historia" id="slide-4">
+                <div class="slide-number">4/44</div>
+                <h2>LITURGIA NA ERA APOSTÓLICA (Século I)</h2>
+                <h3>Características Fundamentais:</h3>
+                <ul>
+                    <li>Período de gênese e estruturação</li>
+                    <li>Intensa criatividade apostólica</li>
+                    <li>Herança judaica transformada</li>
+                    <li>Centralidade do Mistério Pascal</li>
+                </ul>
+                <div class="quote">"As estruturas herdadas do judaísmo foram o veículo inicial para expressar uma fé radicalmente nova"</div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide" data-section="historia" id="slide-5">
+                <div class="slide-number">5/44</div>
+                <h2>RAÍZES JUDAICAS: A SINAGOGA</h2>
+                <ul>
+                    <li><strong>Modelo arquitetônico:</strong> Cátedra, armário da Torá, espaço comunitário</li>
+                    <li><strong>Funções:</strong> Oração, leitura, interpretação das Escrituras</li>
+                    <li><strong>Herança cristã:</strong> Ambão, presbitério, nave</li>
+                    <li><strong>Conceito fundamental:</strong> Assembleia (ekklesia) reunida</li>
+                </ul>
+                <div class="quote">A sinagoga prefigurou a organização dos templos cristãos</div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="slide" data-section="historia" id="slide-6">
+                <div class="slide-number">6/44</div>
+                <h2>RAÍZES JUDAICAS: LITURGIA DA PALAVRA</h2>
+                <h3>Estrutura Sinagogal → Liturgia Cristã</h3>
+                <ul>
+                    <li>Orações introdutórias</li>
+                    <li>Leituras da Lei e dos Profetas</li>
+                    <li>Homilia/Sermão</li>
+                    <li>Resposta da assembleia ("Amém")</li>
+                </ul>
+                <p style="margin-top: 1.5rem; font-style: italic;">Os cristãos mantiveram o modelo, adicionando progressivamente seus próprios escritos</p>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="slide" data-section="historia" id="slide-7">
+                <div class="slide-number">7/44</div>
+                <h2>RAÍZES JUDAICAS: ORAÇÃO DAS HORAS</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                    <div>
+                        <h3>Tradição Judaica:</h3>
+                        <ul>
+                            <li>Shacharit (manhã)</li>
+                            <li>Mincha (tarde)</li>
+                            <li>Ma'ariv (noite)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Herança Cristã:</h3>
+                        <ul>
+                            <li>Liturgia das Horas</li>
+                            <li>Salmos como espinha dorsal</li>
+                            <li>Perspectiva cristológica</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="slide" data-section="historia" id="slide-8">
+                <div class="slide-number">8/44</div>
+                <h2>RAÍZES JUDAICAS: AÇÃO DE GRAÇAS</h2>
+                <h3>Berakah Judaica → Eucaristia Cristã</h3>
+                <ul>
+                    <li>"Eucaristia" = ação de graças</li>
+                    <li>Jesus transformou a berakah pascal</li>
+                    <li>"Isto é o meu corpo/sangue"</li>
+                    <li>Da criação/êxodo → Nova criação/redenção</li>
+                </ul>
+                <div class="quote">A Grande Oração Eucarística é herdeira direta das orações de Israel</div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div class="slide" data-section="historia" id="slide-9">
+                <div class="slide-number">9/44</div>
+                <h2>ELEMENTOS DE RUPTURA: O BATISMO</h2>
+                <h3>Além dos Banhos Rituais Judaicos:</h3>
+                <ul>
+                    <li>Não é purificação ritual</li>
+                    <li>É morte e ressurreição com Cristo</li>
+                    <li>Transformação ontológica</li>
+                    <li>"Nascer da água e do Espírito"</li>
+                    <li>Invocação trinitária</li>
+                </ul>
+                <div class="quote">"Ser batizado é ser sepultado com Cristo para ressuscitar para uma vida nova"</div>
+            </div>
+
+            <!-- Slide 10 -->
+            <div class="slide" data-section="historia" id="slide-10">
+                <div class="slide-number">10/44</div>
+                <h2>ELEMENTOS DE RUPTURA: AS ORAÇÕES</h2>
+                <h3>A Didaqué estabelece distinções:</h3>
+                <ul>
+                    <li>Jejuns: quarta e sexta (vs. segunda e quinta)</li>
+                    <li>Pai Nosso: 3x ao dia</li>
+                    <li>Calendário cristocêntrico</li>
+                    <li>Identidade própria</li>
+                </ul>
+                <div class="quote">A comunidade cristã manteve o ritmo, mas estabeleceu marcadores de distinção</div>
+            </div>
+
+            <!-- Slide 11 -->
+            <div class="slide" data-section="historia" id="slide-11">
+                <div class="slide-number">11/44</div>
+                <h2>A ERA DE OURO DA LITURGIA (Séc. II-VI)</h2>
+                <h3>Período de Estruturação e Florescimento:</h3>
+                <ul>
+                    <li>Reflexões teológicas dos Padres</li>
+                    <li>Do âmbito doméstico às basílicas</li>
+                    <li>Diferenciação das famílias litúrgicas</li>
+                    <li>Enriquecimento cerimonial</li>
+                </ul>
+                <p style="margin-top: 1.5rem; text-align: center; font-style: italic;">De religião perseguida a religião oficial (313-380)</p>
+            </div>
+
+            <!-- Slide 12 -->
+            <div class="slide" data-section="historia" id="slide-12">
+                <div class="slide-number">12/44</div>
+                <h2>A INICIAÇÃO CRISTÃ NA ERA PATRÍSTICA</h2>
+                <h3>Testemunhos Fundamentais:</h3>
+                <ul>
+                    <li><strong>São Justino (155):</strong> Jejum → Banho batismal → Eucaristia</li>
+                    <li><strong>Tertuliano (200):</strong> Renúncia ao demônio → Profissão de fé → Unção → Imposição das mãos</li>
+                    <li><strong>Hipólito (215):</strong> Catecumenato de 3 anos → Vigília Pascal → Tríplice imersão → Confirmação → Eucaristia</li>
+                </ul>
+            </div>
+
+            <!-- Slide 13 -->
+            <div class="slide" data-section="historia" id="slide-13">
+                <div class="slide-number">13/44</div>
+                <h2>A ORAÇÃO EUCARÍSTICA</h2>
+                <h3>Estrutura Fundamental:</h3>
+                <ul>
+                    <li>Diálogo inicial</li>
+                    <li>Ação de graças (Prefácio)</li>
+                    <li>Narração da Instituição</li>
+                    <li>Memorial (Anamnese)</li>
+                    <li>Invocação do Espírito (Epiclese)</li>
+                    <li>Intercessões</li>
+                    <li>Doxologia</li>
+                </ul>
+                <p style="margin-top: 1.5rem; text-align: center; font-style: italic;">Da berakah judaica à Anáfora cristã</p>
+            </div>
+
+            <!-- Slide 14 -->
+            <div class="slide" data-section="historia" id="slide-14">
+                <div class="slide-number">14/44</div>
+                <h2>AS FAMÍLIAS LITÚRGICAS</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                    <div>
+                        <h3>Oriente:</h3>
+                        <ul>
+                            <li>Antioquena (Siríaca)</li>
+                            <li>Alexandrina (Copta)</li>
+                            <li>Bizantina</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Ocidente:</h3>
+                        <ul>
+                            <li>Romana</li>
+                            <li>Ambrosiana</li>
+                            <li>Galicana</li>
+                            <li>Moçárabe</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top: 1.5rem; text-align: center; font-style: italic; font-weight: 600;">Unidade na diversidade</p>
+            </div>
+
+            <!-- Slide 15 -->
+            <div class="slide" data-section="historia" id="slide-15">
+                <div class="slide-number">15/44</div>
+                <h2>LITURGIA ROMANO-GERMÂNICA (Séc. VII-IX)</h2>
+                <h3>Período de Fusão e Síntese:</h3>
+                <ul>
+                    <li>Aliança papado-império carolíngio</li>
+                    <li>Fusão rito romano + galicano</li>
+                    <li>Liturgia híbrida</li>
+                    <li>Base do rito tridentino</li>
+                </ul>
+                <div class="quote">"O encontro da sobriedade romana com a expressividade germânica"</div>
+            </div>
+
+            <!-- Slide 16 -->
+            <div class="slide" data-section="historia" id="slide-16">
+                <div class="slide-number">16/44</div>
+                <h2>BAIXA IDADE MÉDIA (Séc. X-XV)</h2>
+                <h3>Transformações Profundas:</h3>
+                <ul>
+                    <li>Clericalização da liturgia</li>
+                    <li>Distanciamento altar-assembleia</li>
+                    <li>Latim incompreensível</li>
+                    <li>Surgimento da piedade popular</li>
+                    <li>Devoção eucarística visual</li>
+                </ul>
+                <p style="margin-top: 1.5rem; text-align: center; font-style: italic; color: var(--deep-burgundy);">O povo passa de participante a espectador</p>
+            </div>
+
+            <!-- Slide 17 -->
+            <div class="slide" data-section="historia" id="slide-17">
+                <div class="slide-number">17/44</div>
+                <h2>IDADE MODERNA: CONCÍLIO DE TRENTO</h2>
+                <h3>Reforma e Uniformização (1546-1563):</h3>
+                <h3>Livros Litúrgicos Oficiais:</h3>
+                <ul>
+                    <li>Breviarium Romanum (1568)</li>
+                    <li>Missale Romanum (1570)</li>
+                    <li>Pontificale Romanum (1596)</li>
+                    <li>Rituale Romanum (1614)</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Congregação dos Sagrados Ritos (1588)</strong></p>
+                <p style="text-align: center; font-style: italic; margin-top: 1rem;">Liturgia fixada por 400 anos</p>
+            </div>
+
+            <!-- Slide 18 -->
+            <div class="slide" data-section="historia" id="slide-18">
+                <div class="slide-number">18/44</div>
+                <h2>O MOVIMENTO LITÚRGICO (Séc. XIX-XX)</h2>
+                <h3>Redescoberta e Renovação:</h3>
+                <ul>
+                    <li>Dom Prosper Guéranger (Solesmes)</li>
+                    <li>São Pio X: "participação ativa"</li>
+                    <li>Dom Lambert Beauduin (1909)</li>
+                    <li>Pio XII: Mediator Dei (1947)</li>
+                </ul>
+                <div class="quote">"A liturgia é a oração da Igreja"</div>
+            </div>
+
+            <!-- Slide 19 -->
+            <div class="slide" data-section="teologia" id="slide-19">
+                <div class="slide-number">19/44</div>
+                <h2>CONCÍLIO VATICANO II</h2>
+                <h3>A Grande Reforma (1962-1965):</h3>
+                <ul>
+                    <li>Sacrosanctum Concilium (1963)</li>
+                    <li>2147 votos favoráveis, 4 contrários</li>
+                    <li>Participação plena, consciente e ativa</li>
+                    <li>Uso da língua vernácula</li>
+                    <li>Simplificação dos ritos</li>
+                </ul>
+                <p style="margin-top: 1.5rem; text-align: center; font-style: italic; color: var(--deep-burgundy);">O evento eclesial mais significativo do século XX</p>
+            </div>
+
+            <!-- Slide 20 -->
+            <div class="slide" data-section="teologia" id="slide-20">
+                <div class="slide-number">20/44</div>
+                <h2>A NOVA VISÃO DA MISSA</h2>
+                <h3>Trento vs. Vaticano II</h3>
+                <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px; margin: 1.5rem 0;">
+                    <p><strong>Trento:</strong> "Sacerdos paratus..." (O sacerdote paramentado...)</p>
+                    <p style="margin-top: 1rem;"><strong>Vaticano II:</strong> "Populo congregato..." (Estando o povo reunido...)</p>
+                </div>
+                <p style="text-align: center; font-style: italic; margin-top: 1.5rem; color: var(--deep-burgundy);">Da ação do sacerdote à ação da assembleia</p>
+            </div>
+
+            <!-- Slide 21 -->
+            <div class="slide" data-section="teologia" id="slide-21">
+                <div class="slide-number">21/44</div>
+                <h2>LEITURA TEOLÓGICA DA SC</h2>
+                <h3>Estrutura da Constituição:</h3>
+                <ul>
+                    <li>Proêmio (1-4)</li>
+                    <li>Princípios gerais (5-46)</li>
+                    <li>Mistério eucarístico (47-58)</li>
+                    <li>Sacramentos (59-82)</li>
+                    <li>Ofício divino (83-101)</li>
+                    <li>Ano litúrgico (102-111)</li>
+                    <li>Música e arte sacra (112-130)</li>
+                </ul>
+            </div>
+
+            <!-- Slide 22 -->
+            <div class="slide" data-section="teologia" id="slide-22">
+                <div class="slide-number">22/44</div>
+                <h2>VERBOS-CHAVE DA REFORMA</h2>
+                <ul>
+                    <li><strong>Fomentar</strong> - Desenvolver a vida cristã</li>
+                    <li><strong>Reformar</strong> - Renovar elementos mutáveis</li>
+                    <li><strong>Promover</strong> - Favorecer a participação</li>
+                    <li><strong>Adaptar</strong> - Ajustar às culturas</li>
+                    <li><strong>Simplificar</strong> - Nobre simplicidade</li>
+                    <li><strong>Participar</strong> - Actuosa participatio</li>
+                </ul>
+                <p style="text-align: center; font-style: italic; margin-top: 1.5rem; color: var(--deep-burgundy);">31 vezes o documento fala de participação</p>
+            </div>
+
+            <!-- Slide 23 -->
+            <div class="slide" data-section="teologia" id="slide-23">
+                <div class="slide-number">23/44</div>
+                <h2>SC 7: AS PRESENÇAS DE CRISTO</h2>
+                <h3>Cristo está presente:</h3>
+                <ul>
+                    <li>Na pessoa do ministro</li>
+                    <li>Nas espécies eucarísticas</li>
+                    <li>Nos sacramentos</li>
+                    <li>Na Palavra proclamada</li>
+                    <li>Na assembleia reunida</li>
+                </ul>
+                <div class="quote">"Onde dois ou três estiverem reunidos..."</div>
+            </div>
+
+            <!-- Slide 24 -->
+            <div class="slide" data-section="teologia" id="slide-24">
+                <div class="slide-number">24/44</div>
+                <h2>SC 10: CULMEN ET FONS</h2>
+                <h3>A Liturgia é:</h3>
+                <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px; margin: 1.5rem 0;">
+                    <p><strong>CUME</strong> - Para onde converge toda ação da Igreja</p>
+                    <p style="margin-top: 1rem;"><strong>FONTE</strong> - De onde brota toda a sua força</p>
+                </div>
+                <div class="quote">"Da Liturgia, especialmente da Eucaristia, corre sobre nós a graça"</div>
+            </div>
+
+            <!-- Slide 25 -->
+            <div class="slide" data-section="missa" id="slide-25">
+                <div class="slide-number">25/44</div>
+                <h2>A MISSA RENOVADA: IGMR</h2>
+                <h3>Instrução Geral do Missal Romano</h3>
+                <ul>
+                    <li>Tratado teológico-pastoral</li>
+                    <li>Estrutura da celebração</li>
+                    <li>Ministérios e funções</li>
+                    <li>Normas práticas</li>
+                    <li>Adaptações legítimas</li>
+                </ul>
+                <p style="text-align: center; font-style: italic; margin-top: 1.5rem;">Porta de entrada para o Missal</p>
+            </div>
+
+            <!-- Slide 26 -->
+            <div class="slide" data-section="missa" id="slide-26">
+                <div class="slide-number">26/44</div>
+                <h2>ESTRUTURA DA MISSA</h2>
+                <h3>Duas Mesas Inseparáveis:</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                    <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy); margin-bottom: 1rem;">LITURGIA DA PALAVRA</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding-left: 0;">• Leituras</li>
+                            <li style="padding-left: 0;">• Homilia</li>
+                            <li style="padding-left: 0;">• Credo</li>
+                            <li style="padding-left: 0;">• Preces</li>
+                        </ul>
+                    </div>
+                    <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy); margin-bottom: 1rem;">LITURGIA EUCARÍSTICA</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding-left: 0;">• Preparação das oferendas</li>
+                            <li style="padding-left: 0;">• Oração Eucarística</li>
+                            <li style="padding-left: 0;">• Comunhão</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 27 -->
+            <div class="slide" data-section="missa" id="slide-27">
+                <div class="slide-number">27/44</div>
+                <h2>MINISTÉRIOS NA MISSA</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                    <div>
+                        <h3>Ministérios Ordenados:</h3>
+                        <ul>
+                            <li>Bispo/Presbítero (preside)</li>
+                            <li>Diácono (serve)</li>
+                        </ul>
+                        <h3 style="margin-top: 1.5rem;">Ministérios Leigos:</h3>
+                        <ul>
+                            <li>Leitores</li>
+                            <li>Acólitos</li>
+                            <li>MECEs</li>
+                            <li>Salmistas</li>
+                            <li>Cantores</li>
+                        </ul>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: center; background: var(--warm-ivory); border-radius: 10px; padding: 2rem;">
+                        <div style="text-align: center;">
+                            <h3 style="color: var(--deep-burgundy);">Assembleia:</h3>
+                            <p style="font-size: 1.2rem; font-weight: 600; margin-top: 1rem;">Participa ativamente</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 28 -->
+            <div class="slide" data-section="missa" id="slide-28">
+                <div class="slide-number">28/44</div>
+                <h2>ELEMENTOS DA ORAÇÃO EUCARÍSTICA</h2>
+                <ul>
+                    <li>1. Ação de graças (Prefácio)</li>
+                    <li>2. Aclamação (Santo)</li>
+                    <li>3. Epiclese</li>
+                    <li>4. Narração da Instituição</li>
+                    <li>5. Anamnese</li>
+                    <li>6. Oblação</li>
+                    <li>7. Intercessões</li>
+                    <li>8. Doxologia</li>
+                </ul>
+            </div>
+
+            <!-- Slide 29 -->
+            <div class="slide" data-section="missa" id="slide-29">
+                <div class="slide-number">29/44</div>
+                <h2>REDEMPTIONIS SACRAMENTUM (2004)</h2>
+                <h3>Correção de Abusos:</h3>
+                <ul>
+                    <li>Fidelidade aos textos</li>
+                    <li>Distinção clero-leigos</li>
+                    <li>Proibição de sincretismo</li>
+                    <li>Normas para comunhão</li>
+                    <li>Vestes sagradas obrigatórias</li>
+                </ul>
+                <div class="quote">"A liturgia é da Igreja, não propriedade do celebrante"</div>
+            </div>
+
+            <!-- Slide 30 -->
+            <div class="slide" data-section="tempo" id="slide-30">
+                <div class="slide-number">30/44</div>
+                <h2>O ANO LITÚRGICO</h2>
+                <div class="quote">"A Igreja distribui todo o mistério de Cristo pelo correr do ano"</div>
+                <h3>Fundamento: Memorial sagrado atualizante</h3>
+                <h3>Eixos:</h3>
+                <ul>
+                    <li>Ciclo semanal (Domingo)</li>
+                    <li>Ciclo anual (Páscoa)</li>
+                </ul>
+            </div>
+
+            <!-- Slide 31 -->
+            <div class="slide" data-section="tempo" id="slide-31">
+                <div class="slide-number">31/44</div>
+                <h2>ADVENTO-NATAL</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                    <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy);">ADVENTO (4 semanas)</h3>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding-left: 0;">• Espera escatológica (1ª-2ª)</li>
+                            <li style="padding-left: 0;">• Preparação do Natal (3ª-4ª)</li>
+                            <li style="padding-left: 0;">• Cor: roxo</li>
+                        </ul>
+                    </div>
+                    <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy);">NATAL</h3>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding-left: 0;">• Encarnação do Verbo</li>
+                            <li style="padding-left: 0;">• Epifania</li>
+                            <li style="padding-left: 0;">• Batismo do Senhor</li>
+                            <li style="padding-left: 0;">• Cor: branco</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 32 -->
+            <div class="slide" data-section="tempo" id="slide-32">
+                <div class="slide-number">32/44</div>
+                <h2>QUARESMA</h2>
+                <h3>40 Dias de Conversão:</h3>
+                <ul>
+                    <li>Quarta-feira de Cinzas</li>
+                    <li>Preparação pascal</li>
+                    <li>Renovação batismal</li>
+                    <li>Jejum, oração, esmola</li>
+                    <li>Cor: roxo</li>
+                </ul>
+                <p style="text-align: center; font-style: italic; margin-top: 1.5rem;">Campanha da Fraternidade no Brasil</p>
+            </div>
+
+            <!-- Slide 33 -->
+            <div class="slide" data-section="tempo" id="slide-33">
+                <div class="slide-number">33/44</div>
+                <h2>TRÍDUO E TEMPO PASCAL</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                    <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy);">TRÍDUO PASCAL</h3>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding-left: 0;">• Quinta-feira Santa</li>
+                            <li style="padding-left: 0;">• Sexta-feira da Paixão</li>
+                            <li style="padding-left: 0;">• Vigília Pascal</li>
+                        </ul>
+                    </div>
+                    <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy);">50 DIAS DE PÁSCOA</h3>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding-left: 0;">• "O grande Domingo"</li>
+                            <li style="padding-left: 0;">• Ascensão (40º dia)</li>
+                            <li style="padding-left: 0;">• Pentecostes (50º dia)</li>
+                            <li style="padding-left: 0;">• Cor: branco</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 34 -->
+            <div class="slide" data-section="tempo" id="slide-34">
+                <div class="slide-number">34/44</div>
+                <h2>TEMPO COMUM</h2>
+                <h3>33/34 Semanas:</h3>
+                <ul>
+                    <li>Entre Batismo do Senhor e Cinzas</li>
+                    <li>Entre Pentecostes e Advento</li>
+                    <li>Leitura semicontínua dos Evangelhos</li>
+                    <li>Vida pública de Jesus</li>
+                    <li>Cor: verde</li>
+                </ul>
+                <p style="text-align: center; font-style: italic; margin-top: 1.5rem; color: var(--deep-burgundy);">Tempo ordenado, não ordinário</p>
+            </div>
+
+            <!-- Slide 35 -->
+            <div class="slide" data-section="tempo" id="slide-35">
+                <div class="slide-number">35/44</div>
+                <h2>O SANTORAL</h2>
+                <h3>Celebração dos Santos:</h3>
+                <ul>
+                    <li>Maria: "mais excelso fruto da Redenção"</li>
+                    <li>Mártires: testemunhas do Mistério Pascal</li>
+                    <li>Santos: modelos e intercessores</li>
+                </ul>
+                <div class="quote">"Proclama o mistério pascal realizado neles"</div>
+            </div>
+
+            <!-- Slide 36 -->
+            <div class="slide" data-section="sacramentos" id="slide-36">
+                <div class="slide-number">36/44</div>
+                <h2>OS SACRAMENTOS DA INICIAÇÃO</h2>
+                <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem;">
+                    <div style="background: var(--warm-ivory); padding: 1rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy);">BATISMO</h3>
+                        <p>• Sacramento do ser cristão<br>• Morte e vida nova</p>
+                    </div>
+                    <div style="background: var(--warm-ivory); padding: 1rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy);">CONFIRMAÇÃO</h3>
+                        <p>• Sacramento do agir cristão<br>• Força do Espírito</p>
+                    </div>
+                    <div style="background: var(--warm-ivory); padding: 1rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy);">EUCARISTIA</h3>
+                        <p>• Cume da iniciação<br>• Comunhão contínua</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 37 -->
+            <div class="slide" data-section="sacramentos" id="slide-37">
+                <div class="slide-number">37/44</div>
+                <h2>SACRAMENTOS DE CURA</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                    <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy);">PENITÊNCIA</h3>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding-left: 0;">• Reconciliação com Deus e Igreja</li>
+                            <li style="padding-left: 0;">• Contrição, confissão, satisfação</li>
+                            <li style="padding-left: 0;">• Absolvição sacramental</li>
+                        </ul>
+                    </div>
+                    <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy);">UNÇÃO DOS ENFERMOS</h3>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding-left: 0;">• União à Paixão de Cristo</li>
+                            <li style="padding-left: 0;">• Conforto e fortaleza</li>
+                            <li style="padding-left: 0;">• Preparação para a vida eterna</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 38 -->
+            <div class="slide" data-section="sacramentos" id="slide-38">
+                <div class="slide-number">38/44</div>
+                <h2>SACRAMENTOS DE SERVIÇO</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                    <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy);">ORDEM</h3>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding-left: 0;">• Episcopado, Presbiterado, Diaconado</li>
+                            <li style="padding-left: 0;">• Serviço pastoral</li>
+                            <li style="padding-left: 0;">• Agir in persona Christi</li>
+                        </ul>
+                    </div>
+                    <div style="background: var(--warm-ivory); padding: 1.5rem; border-radius: 10px;">
+                        <h3 style="color: var(--deep-burgundy);">MATRIMÔNIO</h3>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding-left: 0;">• União de Cristo e Igreja</li>
+                            <li style="padding-left: 0;">• Graça da fidelidade</li>
+                            <li style="padding-left: 0;">• Serviço à vida e ao amor</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 39 -->
+            <div class="slide" data-section="sacramentos" id="slide-39">
+                <div class="slide-number">39/44</div>
+                <h2>CELEBRAÇÃO DA PALAVRA</h2>
+                <h3>Estrutura:</h3>
+                <ul>
+                    <li>Ritos Iniciais</li>
+                    <li>Liturgia da Palavra</li>
+                    <li>Coleta fraterna</li>
+                    <li>Louvor e ação de graças</li>
+                    <li>(Comunhão - opcional)</li>
+                    <li>Ritos Finais</li>
+                </ul>
+                <p style="text-align: center; font-style: italic; margin-top: 1.5rem;">Ação litúrgica genuína</p>
+            </div>
+
+            <!-- Slide 40 -->
+            <div class="slide" data-section="sacramentos" id="slide-40">
+                <div class="slide-number">40/44</div>
+                <h2>AS EXÉQUIAS CRISTÃS</h2>
+                <h3>Fases do Rito:</h3>
+                <ul>
+                    <li>Encomendação dos moribundos</li>
+                    <li>Celebração exequial</li>
+                    <li>Última encomendação</li>
+                    <li>Sepultamento</li>
+                </ul>
+                <div class="quote">"Celebra o mistério pascal e a esperança na ressurreição"</div>
+            </div>
+
+            <!-- Slide 41 -->
+            <div class="slide" data-section="sacramentos" id="slide-41">
+                <div class="slide-number">41/44</div>
+                <h2>TEOLOGIA DA BÊNÇÃO</h2>
+                <h3>Sacramentais:</h3>
+                <ul>
+                    <li>Instituídos pela Igreja</li>
+                    <li>Ex opere operantis Ecclesiae</li>
+                    <li>Extensão da graça sacramental</li>
+                </ul>
+                <h3>Tipos de Bênçãos:</h3>
+                <ul>
+                    <li>Constitutivas (consagração)</li>
+                    <li>Invocativas (súplica)</li>
+                </ul>
+                <p style="text-align: center; font-style: italic; margin-top: 1rem;">Santificar todas as realidades da vida</p>
+            </div>
+
+            <!-- Slide 42 -->
+            <div class="slide" data-section="sacramentos" id="slide-42">
+                <div class="slide-number">42/44</div>
+                <h2>USO CORRETO DOS OBJETOS BENTOS</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                    <div style="background: #e8f5e8; padding: 1.5rem; border-radius: 10px; border-left: 4px solid #22c55e;">
+                        <h3 style="color: var(--deep-burgundy);">USO CORRETO (Fé):</h3>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding-left: 0;">• Lembrete da presença de Deus</li>
+                            <li style="padding-left: 0;">• Convite à oração</li>
+                            <li style="padding-left: 0;">• Memória do Batismo</li>
+                        </ul>
+                    </div>
+                    <div style="background: #fee8e8; padding: 1.5rem; border-radius: 10px; border-left: 4px solid #ef4444;">
+                        <h3 style="color: var(--deep-burgundy);">USO ERRÔNEO (Superstição):</h3>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding-left: 0;">• Talismã mágico</li>
+                            <li style="padding-left: 0;">• Poder intrínseco</li>
+                            <li style="padding-left: 0;">• Sem vida de oração</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="quote">"O valor está na fé que desperta"</div>
+            </div>
+
+            <!-- Slide 43 -->
+            <div class="slide" data-section="conclusao" id="slide-43">
+                <div class="slide-number">43/44</div>
+                <h2>CONCLUSÃO DA PARTE I</h2>
+                <h3>Percorremos juntos:</h3>
+                <ul>
+                    <li>2000 anos de história litúrgica</li>
+                    <li>Princípios teológicos do Vaticano II</li>
+                    <li>Estrutura e sentido da Missa</li>
+                    <li>Ritmo do Ano Litúrgico</li>
+                    <li>Riqueza dos Sacramentos</li>
+                </ul>
+                <p style="text-align: center; font-style: italic; margin-top: 2rem; font-size: 1.1rem; color: var(--deep-burgundy);">Fundamentos sólidos para viver e celebrar nossa fé</p>
+            </div>
+
+            <!-- Slide 44 -->
+            <div class="slide" data-section="conclusao" id="slide-44">
+                <div class="slide-number">44/44</div>
+                <h2>RUMO À PARTE II</h2>
+                <h3>Próximos Encontros:</h3>
+                <ul>
+                    <li>Liturgia e Piedade Popular</li>
+                    <li>Música Litúrgica</li>
+                    <li>Espaço Sagrado e Arte</li>
+                    <li>Pastoral Litúrgica Prática</li>
+                </ul>
+                <div class="quote">"Quem compreende melhor, celebra com mais amor"</div>
+                <p style="text-align: center; font-size: 1.2rem; font-weight: 600; margin-top: 2rem; color: var(--primary-gold);">Até breve!</p>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn" id="prevBtn" onclick="changeSlide(-1)">
+                ← Anterior
+            </button>
+            <button class="btn" id="nextBtn" onclick="changeSlide(1)">
+                Próximo →
+            </button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Curso de Liturgia para Leigos - Pe. João Paulo Veloso</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">A Arte de Celebrar - Decifrando os símbolos, ritos e história da Sagrada Liturgia</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentSlide = 1;
+        let currentSection = 'historia';
+        const totalSlides = 44;
+
+        // Mapeamento de slides por seção
+        const sectionSlides = {
+            'historia': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+            'teologia': [19, 20, 21, 22, 23, 24],
+            'missa': [25, 26, 27, 28, 29],
+            'tempo': [30, 31, 32, 33, 34, 35],
+            'sacramentos': [36, 37, 38, 39, 40, 41, 42],
+            'conclusao': [43, 44]
+        };
+
+        function showSlide(slideNumber) {
+            // Esconder todos os slides
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Mostrar o slide atual
+            const slide = document.getElementById(`slide-${slideNumber}`);
+            if (slide) {
+                slide.classList.add('active');
+            }
+            
+            // Atualizar botões
+            updateButtons();
+        }
+
+        function changeSlide(direction) {
+            const newSlide = currentSlide + direction;
+            if (newSlide >= 1 && newSlide <= totalSlides) {
+                currentSlide = newSlide;
+                showSlide(currentSlide);
+                updateCurrentSection();
+            }
+        }
+
+        function showSection(sectionName) {
+            currentSection = sectionName;
+            const firstSlide = sectionSlides[sectionName][0];
+            currentSlide = firstSlide;
+            showSlide(currentSlide);
+            updateNavigation();
+        }
+
+        function updateCurrentSection() {
+            for (const [section, slides] of Object.entries(sectionSlides)) {
+                if (slides.includes(currentSlide)) {
+                    currentSection = section;
+                    break;
+                }
+            }
+            updateNavigation();
+        }
+
+        function updateNavigation() {
+            // Remover classe active de todos os links
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // Adicionar classe active ao link atual
+            const activeLink = document.getElementById(`nav-${currentSection}`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+        }
+
+        // Navegação por teclado
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Inicializar
+        showSlide(currentSlide);
+        updateNavigation();
+    </script>
+</body>
+</html>
